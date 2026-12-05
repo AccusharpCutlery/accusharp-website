@@ -22,10 +22,10 @@
 
 ## Service area
 
-- Los Angeles County, Orange County, Ventura County, and parts of the Inland Empire
+- Los Angeles County, Orange County, and parts of the Inland Empire
 - Zone 1 (no travel fee): most of Los Angeles County and northern Orange County, including Los Angeles, Long Beach, Santa Monica, Pasadena, Beverly Hills, Anaheim and Huntington Beach
-- Zone 2 (+$15 per visit): south Orange County (Irvine, Laguna, Newport Beach), outer San Fernando Valley, northern Ventura County
-- Zone 3 (+$30 to $50 per visit): far Ventura, parts of the Inland Empire, San Clemente / Dana Point
+- Zone 2 (+$15 per visit): south Orange County (Irvine, Laguna, Newport Beach), outer San Fernando Valley
+- Zone 3 (+$30 to $50 per visit): parts of the Inland Empire, San Clemente / Dana Point
 
 ## How it works
 
