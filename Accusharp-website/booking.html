@@ -224,7 +224,7 @@
     <!-- BOOKING FORM (Netlify-enabled) -->
     <div class="form-box">
       <h2>Request an Appointment</h2>
-      <p class="form-sub">Takes about 60 seconds. No payment needed until we arrive.</p>
+      <p class="form-sub">Takes about 60 seconds. No payment needed until we arrive. <strong>Need it today?</strong> Same-day visits are confirmed by phone first: call <a href="tel:3104201147" style="color:#0a0a0a;font-weight:700;text-decoration:underline;">(310) 420-1147</a>.</p>
 
       <!--
         NETLIFY FORM:
@@ -334,7 +334,10 @@
         <div class="field-row">
           <div>
             <label for="preferredDate">Preferred Date</label>
-            <input type="text" id="preferredDate" name="preferred_date" placeholder="Next Tuesday, morning">
+            <!-- script.js only lets visitors pick tomorrow or later (Los Angeles time) -->
+            <input type="date" id="preferredDate" name="preferred_date" aria-describedby="dateHint dateError">
+            <p class="field-hint" id="dateHint">Tomorrow or later. For today, call first.</p>
+            <p class="field-error" id="dateError" role="alert" hidden>Same-day visits can't be booked online. Please call <a href="tel:3104201147">(310) 420-1147</a> first, or pick tomorrow or later.</p>
           </div>
           <div>
             <label for="bestTime">Best Time to Reach You</label>
@@ -351,7 +354,7 @@
         <!-- NOTES -->
         <div class="field-group">
           <label for="notes">Anything else we should know?</label>
-          <textarea id="notes" name="notes" placeholder="Gate code, parking info, specific knives needing attention, etc."></textarea>
+          <textarea id="notes" name="notes" placeholder="Morning or afternoon, gate code, parking info, specific knives needing attention, etc."></textarea>
         </div>
 
         <!-- SUBMIT -->
@@ -379,6 +382,7 @@
         <h3>Pricing</h3>
         <div class="price-row"><span class="qty">Home, any quantity</span><span class="rate">$10 per knife</span></div>
         <div class="price-row"><span class="qty">Minimum visit</span><span class="rate">$100</span></div>
+        <div class="price-row"><span class="qty">Same-day, call first</span><span class="rate">+$50 travel fee</span></div>
         <div class="price-row"><span class="qty">Commercial</span><span class="rate"><a href="tel:3104201147" style="color:#0a0a0a;text-decoration:underline;">Call for pricing</a></span></div>
       </div>
 

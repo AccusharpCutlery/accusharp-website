@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
     estimateContent.innerHTML =
       breakdown +
       '<div class="est-row est-total"><span>Your estimate</span><strong>$' + total + '</strong></div>' +
-      '<div class="est-note">Price confirmed on-site. No charge until work is done. Mileage may apply to outer areas.</div>';
+      '<div class="est-note">Price confirmed on-site. No charge until work is done. A $15 travel fee may apply to outer areas. Same-day visits are booked by phone and add a flat $50 travel fee instead.</div>';
   }
 
   // ------------------------------------------------------------------
@@ -123,6 +123,47 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ------------------------------------------------------------------
+  // BOOKING FORM — NO SAME-DAY BOOKINGS ONLINE
+  // ------------------------------------------------------------------
+  // Same-day visits have to be checked by phone first, so the form only
+  // takes tomorrow or later. "Today" is always today in Los Angeles,
+  // whatever the visitor's own clock or time zone says.
+  const preferredDate = document.getElementById('preferredDate');
+  const dateError = document.getElementById('dateError');
+  const SAME_DAY_MESSAGE = "Same-day visits can't be booked online. Please call (310) 420-1147 first, or pick tomorrow or later.";
+
+  function losAngelesToday() {
+    const parts = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    return parts.year + '-' + parts.month + '-' + parts.day;
+  }
+
+  function dayAfter(isoDate) {
+    const d = new Date(isoDate + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Returns true when the date is empty or tomorrow or later
+  function checkPreferredDate() {
+    if (!preferredDate) return true;
+    const today = losAngelesToday();
+    preferredDate.min = dayAfter(today);
+    const ok = !preferredDate.value || preferredDate.value > today;
+    preferredDate.setCustomValidity(ok ? '' : SAME_DAY_MESSAGE);
+    if (dateError) dateError.hidden = ok;
+    return ok;
+  }
+
+  if (preferredDate) {
+    checkPreferredDate();
+    preferredDate.addEventListener('input', checkPreferredDate);
+    preferredDate.addEventListener('change', checkPreferredDate);
+  }
+
+  // ------------------------------------------------------------------
   // BOOKING FORM — SUBMIT HANDLING
   // ------------------------------------------------------------------
   // Note: the actual form submission is handled by Netlify Forms
@@ -133,6 +174,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (bookingForm) {
     bookingForm.addEventListener('submit', function (e) {
+      // Check the date again, in case the page was left open past midnight
+      if (!checkPreferredDate()) {
+        e.preventDefault();
+        alert(SAME_DAY_MESSAGE);
+        preferredDate.focus();
+        return;
+      }
+
       // Basic validation
       const firstName = document.getElementById('firstName');
       const lastName = document.getElementById('lastName');
@@ -202,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="calc-line"><span>' + count + ' × $' + PRICE_PER_KNIFE + '</span><strong>$' + raw + '</strong></div>' +
       (raw < MINIMUM_VISIT ? '<div class="calc-line"><span>Minimum visit</span><strong>$' + MINIMUM_VISIT + '</strong></div>' : '') +
       '<div class="calc-line calc-total"><span>Your estimate</span><strong>$' + total + '</strong></div>' +
-      '<div class="calc-note">$' + PRICE_PER_KNIFE + ' per knife, $' + MINIMUM_VISIT + ' minimum. Travel fees may apply if outside core area.</div>';
+      '<div class="calc-note">$' + PRICE_PER_KNIFE + ' per knife, $' + MINIMUM_VISIT + ' minimum. A $15 travel fee may apply outside the core area. Same-day visits: call first, flat $50 travel fee instead.</div>';
 
     calcBreakdown.innerHTML = html;
   }

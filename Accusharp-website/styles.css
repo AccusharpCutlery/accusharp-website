@@ -700,6 +700,7 @@ input[type="text"],
 input[type="email"],
 input[type="tel"],
 input[type="number"],
+input[type="date"],
 textarea,
 select {
   width: 100%;
@@ -717,6 +718,17 @@ select:focus {
   outline: none;
   border-color: #0a0a0a;
 }
+.field-hint,
+.field-error {
+  font-size: 13px;
+  margin-top: 6px;
+  color: #666;
+}
+.field-error {
+  color: #b00020;
+  font-weight: 600;
+}
+.field-error a { color: inherit; text-decoration: underline; }
 textarea {
   resize: vertical;
   min-height: 90px;
@@ -1815,6 +1827,7 @@ iframe.local-map {
   input[type="email"],
   input[type="tel"],
   input[type="number"],
+  input[type="date"],
   textarea,
   select { font-size: 16px; }
 
