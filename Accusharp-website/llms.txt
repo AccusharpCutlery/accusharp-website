@@ -22,10 +22,9 @@
 
 ## Service area
 
-- Los Angeles County and Orange County
-- Zone 1 (no travel fee): most of Los Angeles County and northern Orange County, including Los Angeles, Long Beach, Santa Monica, Pasadena, Beverly Hills, Anaheim and Huntington Beach
-- Zone 2 (+$15 per visit): south Orange County (Irvine, Laguna, Newport Beach), outer San Fernando Valley
-- Zone 3 (+$30 to $50 per visit): San Clemente / Dana Point
+- Los Angeles County
+- Zone 1 (no travel fee): most of Los Angeles County, including Los Angeles, Long Beach, Santa Monica, Pasadena and Beverly Hills
+- Zone 2 (+$15 per visit): outer San Fernando Valley
 
 ## How it works
 
