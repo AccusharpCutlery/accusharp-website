@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ------------------------------------------------------------------
   // Home prices, used by the booking estimate and the pricing calculator
   const PRICE_PER_KNIFE = 10;
-  const MINIMUM_VISIT = 80;
+  const MINIMUM_VISIT = 100;
 
   const tierOptions = document.querySelectorAll('.tier-option');
   const exactCountGroup = document.getElementById('exactCountGroup');
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const estimateContent = document.getElementById('estimateContent');
   let selectedTier = null;
 
-  // Handle tier selection (the 3 clickable buttons: 1-8, 9-19, 20+)
+  // Handle tier selection (the 3 clickable buttons: 1-10, 11-19, 20+)
   tierOptions.forEach(function (opt) {
     opt.addEventListener('click', function () {
       // Remove 'selected' from all tiers first
@@ -73,8 +73,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Set a sensible default count based on tier
         if (exactCountInput && !exactCountInput.value) {
-          if (selectedTier === '1-8') exactCountInput.value = 5;
-          else if (selectedTier === '9-19') exactCountInput.value = 12;
+          if (selectedTier === '1-10') exactCountInput.value = 5;
+          else if (selectedTier === '11-19') exactCountInput.value = 12;
           else exactCountInput.value = 25;
         }
       }
