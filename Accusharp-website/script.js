@@ -48,6 +48,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // ------------------------------------------------------------------
   // BOOKING FORM — TIER SELECTOR & PRICE ESTIMATOR
   // ------------------------------------------------------------------
+  // Home prices, used by the booking estimate and the pricing calculator
+  const PRICE_PER_KNIFE = 10;
+  const MINIMUM_VISIT = 80;
+
   const tierOptions = document.querySelectorAll('.tier-option');
   const exactCountGroup = document.getElementById('exactCountGroup');
   const exactCountInput = document.getElementById('exactCount');
@@ -84,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
     exactCountInput.addEventListener('input', updateEstimate);
   }
 
-  // Calculates and displays the estimate based on tier + count
+  // Calculates and displays the estimate based on the knife count
   function updateEstimate() {
     if (!estimateContent) return;
 
@@ -94,30 +98,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const count = parseInt(exactCountInput.value) || 0;
-    let total = 0;
-    let breakdown = '';
-
-    if (selectedTier === '1-8') {
-      // Flat $80 for 1-8 knives
-      total = 80;
-      breakdown =
-        '<div class="est-row"><span>' + (count || 'Up to 8') + ' knives</span><strong>Flat rate</strong></div>' +
-        '<div class="est-row"><span>Minimum visit</span><strong>$80</strong></div>';
-    } else if (selectedTier === '9-19') {
-      // $10 per knife, $80 minimum applied
-      const raw = count * 10;
-      total = Math.max(raw, 80);
-      breakdown =
-        '<div class="est-row"><span>' + (count || 'Knives') + ' × $10</span><strong>$' + raw + '</strong></div>' +
-        (raw < 80 ? '<div class="est-row"><span>Minimum applied</span><strong>$80</strong></div>' : '');
-    } else if (selectedTier === '20+') {
-      // $8 per knife, $80 minimum applied
-      const raw = count * 8;
-      total = Math.max(raw, 80);
-      breakdown =
-        '<div class="est-row"><span>' + (count || 'Knives') + ' × $8</span><strong>$' + raw + '</strong></div>' +
-        (raw < 80 ? '<div class="est-row"><span>Minimum applied</span><strong>$80</strong></div>' : '');
-    }
+    const raw = count * PRICE_PER_KNIFE;
+    const total = Math.max(raw, MINIMUM_VISIT);
+    const breakdown =
+      '<div class="est-row"><span>' + (count || 'Knives') + ' × $' + PRICE_PER_KNIFE + '</span><strong>$' + raw + '</strong></div>' +
+      (raw < MINIMUM_VISIT ? '<div class="est-row"><span>Minimum visit</span><strong>$' + MINIMUM_VISIT + '</strong></div>' : '');
 
     estimateContent.innerHTML =
       breakdown +
@@ -186,9 +171,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Attach the calculated estimate
       const count = parseInt(exactCountInput && exactCountInput.value) || 0;
-      let estimate = 80;
-      if (selectedTier === '9-19') estimate = Math.max(count * 10, 80);
-      else if (selectedTier === '20+') estimate = Math.max(count * 8, 80);
+      const estimate = Math.max(count * PRICE_PER_KNIFE, MINIMUM_VISIT);
       const hiddenEstimate = document.createElement('input');
       hiddenEstimate.type = 'hidden';
       hiddenEstimate.name = 'estimated_total';
@@ -213,34 +196,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const count = parseInt(slider.value);
     if (sliderVal) sliderVal.textContent = count;
 
-    let total = 0;
-    let raw = 0;
-    let html = '';
-
-    if (count <= 8) {
-      total = 80;
-      raw = 80;
-      html =
-        '<div class="calc-line"><span>' + count + ' knives</span><strong>1-8 tier</strong></div>' +
-        '<div class="calc-line"><span>Flat rate (minimum)</span><strong>$80</strong></div>' +
-        '<div class="calc-line calc-total"><span>Your estimate</span><strong>$' + total + '</strong></div>' +
-        '<div class="calc-note">Covers up to 8 knives. Adding more moves you into the 9-19 tier starting at knife #9.</div>';
-    } else if (count <= 19) {
-      raw = count * 10;
-      total = Math.max(raw, 80);
-      html =
-        '<div class="calc-line"><span>' + count + ' × $10</span><strong>$' + raw + '</strong></div>' +
-        (raw < 80 ? '<div class="calc-line"><span>Minimum applied</span><strong>$80</strong></div>' : '') +
-        '<div class="calc-line calc-total"><span>Your estimate</span><strong>$' + total + '</strong></div>' +
-        '<div class="calc-note">Standard tier pricing. No minimum applies once you pass $80.</div>';
-    } else {
-      raw = count * 8;
-      total = raw;
-      html =
-        '<div class="calc-line"><span>' + count + ' × $8</span><strong>$' + raw + '</strong></div>' +
-        '<div class="calc-line calc-total"><span>Your estimate</span><strong>$' + total + '</strong></div>' +
-        '<div class="calc-note">Bulk tier — best per-knife rate. Travel fees may apply if outside core area.</div>';
-    }
+    const raw = count * PRICE_PER_KNIFE;
+    const total = Math.max(raw, MINIMUM_VISIT);
+    const html =
+      '<div class="calc-line"><span>' + count + ' × $' + PRICE_PER_KNIFE + '</span><strong>$' + raw + '</strong></div>' +
+      (raw < MINIMUM_VISIT ? '<div class="calc-line"><span>Minimum visit</span><strong>$' + MINIMUM_VISIT + '</strong></div>' : '') +
+      '<div class="calc-line calc-total"><span>Your estimate</span><strong>$' + total + '</strong></div>' +
+      '<div class="calc-note">$' + PRICE_PER_KNIFE + ' per knife, $' + MINIMUM_VISIT + ' minimum. Travel fees may apply if outside core area.</div>';
 
     calcBreakdown.innerHTML = html;
   }
